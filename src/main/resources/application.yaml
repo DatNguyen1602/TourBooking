@@ -1,0 +1,67 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+spring:
+  datasource:
+    url: "jdbc:mysql://localhost:3306/tourbooking"
+    username: root
+    password: Dat160204
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: your_email@gmail.com
+    password: your_app_password   # t?o App Password trong Google Account
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  jackson:
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: false
+
+cors:
+  allowed-origins: "*"
+  allowed-methods: "*"
+  allowed-headers: "*"
+
+jwt:
+  secret: "THIS_IS_SUPER_SECRET_JWT_KEY_CHANGE_IT"
+  expiration-ms: 86400000      # 1 day
+  refresh-expiration-ms: 604800000  # 7 days
+
+payment:
+  momo:
+    partner-code: M00000
+    access-key: ACCESS_KEY
+    secret-key: SECRET_KEY
+    redirect-url: http://localhost:8080/api/payment/momo/return
+    ipn-url: http://localhost:8080/api/payment/momo/ipn
+
+logging:
+  level:
+    root: INFO
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
